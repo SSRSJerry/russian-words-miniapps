@@ -1,0 +1,25 @@
+{
+  "manifest": {
+    "kind": "theme",
+    "id": "taiga",
+    "name": "针叶林",
+    "version": "1.0.0",
+    "permissions": []
+  },
+  "theme": {
+    "light": {
+      "accent": "#12695D",
+      "background": "#EEF5EF",
+      "surface": "#FCFFFA",
+      "text": "#16312D"
+    },
+    "dark": {
+      "accent": "#6CDBBD",
+      "background": "#0F2121",
+      "surface": "#18302F",
+      "text": "#E8FCF6"
+    },
+    "fonts": { "ui": "system", "print": "serif" },
+    "extensions": { "x-author-revision": 1 }
+  }
+}

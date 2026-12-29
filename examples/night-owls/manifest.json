@@ -1,0 +1,19 @@
+{
+  "format": 2,
+  "kind": "theme",
+  "id": "night-owls",
+  "name": "夜读双鸮",
+  "version": "1.0.0",
+  "permissions": [],
+  "scripts": [],
+  "styles": [],
+  "icon": "icon.png",
+  "assets": [
+    "assets/theme.json",
+    "assets/anna.png",
+    "assets/anna-correct.png",
+    "assets/maxim.png",
+    "assets/maxim-correct.png",
+    "assets/correct.wav"
+  ]
+}

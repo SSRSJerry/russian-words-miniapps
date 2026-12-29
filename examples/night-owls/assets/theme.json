@@ -1,0 +1,30 @@
+{
+  "light": {
+    "accent": "#804776",
+    "background": "#FBF5F9",
+    "surface": "#FFFCFC",
+    "text": "#392B48"
+  },
+  "dark": {
+    "accent": "#F3B1CB",
+    "background": "#201A2B",
+    "surface": "#2B2338",
+    "text": "#FFF6F9"
+  },
+  "fonts": {
+    "print": "serif"
+  },
+  "sounds": {
+    "correct": "assets/correct.wav"
+  },
+  "mascots": {
+    "anna": {
+      "default": "assets/anna.png",
+      "correct": "assets/anna-correct.png"
+    },
+    "maxim": {
+      "default": "assets/maxim.png",
+      "correct": "assets/maxim-correct.png"
+    }
+  }
+}
