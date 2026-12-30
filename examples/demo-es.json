@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "type": "phonics",
+  "id": "demo-es",
+  "version": "1.0.0",
+  "language": "es",
+  "script": "Latn",
+  "direction": "ltr",
+  "name": "西班牙语字母示例",
+  "author": "示例作者",
+  "source": "自编示例",
+  "license": "CC0-1.0",
+  "inventory": {
+    "units": 1,
+    "recordings": 0,
+    "audioBytes": 0
+  },
+  "units": [
+    {
+      "id": "a",
+      "text": "A",
+      "variants": [
+        "a"
+      ],
+      "sound": "[a]",
+      "section": "letters"
+    }
+  ]
+}

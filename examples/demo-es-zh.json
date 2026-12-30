@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "type": "dictionary",
+  "id": "demo-es-zh",
+  "version": "1.0.0",
+  "language": "es",
+  "translationLanguage": "zh",
+  "name": "西汉示例",
+  "author": "示例作者",
+  "source": "自编示例",
+  "license": "CC0-1.0",
+  "inventory": {
+    "entries": 1,
+    "recordings": 0
+  },
+  "translationTables": [
+    {
+      "type": "phrase-table",
+      "from": "es",
+      "to": "zh",
+      "rows": [
+        [
+          "La casa es blanca.",
+          "这所房子是白色的。"
+        ]
+      ]
+    },
+    {
+      "type": "phrase-table",
+      "from": "zh",
+      "to": "es",
+      "rows": [
+        [
+          "这所房子是白色的。",
+          "La casa es blanca."
+        ]
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "casa",
+      "word": "casa",
+      "gloss": "房子",
+      "pos": "noun",
+      "forms": [
+        [
+          "casas",
+          "复数"
+        ]
+      ],
+      "examples": [
+        [
+          "La casa es blanca.",
+          "这所房子是白色的。"
+        ]
+      ]
+    }
+  ]
+}

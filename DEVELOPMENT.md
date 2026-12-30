@@ -1,12 +1,15 @@
 # 我爱学俄语 · 小程序开发规范
 
-**适用范围**　R1.9.8 开发版的 GitHub 社区入口、普通小程序和个性化插件。部分旧客户端仅支持精选列表，或仍有较低的容量上限。本仓库的四个精选示例继续使用原版 JSON。
+**适用范围**　R1.9.9rc2（构建 80）的 GitHub 社区入口、普通小程序和个性化插件。部分旧客户端仅支持精选列表，或仍有较低的容量上限。本仓库的四个精选示例继续使用原版 JSON。
 
 - [建立可被市场搜索到的仓库](#通过-github-发布)
 - [用 Python 生成带图标的翻面卡](#一分钟组装示例)
 - [核对清单、图标和容量](#格式和容量)
 - [制作无脚本的主题并组合使用](#个性化插件)
 - [接入普通小程序的 SDK 和权限](#运行与权限)
+- [点词、离线中俄互译与拍照取词](LANGUAGE_SDK.md)
+- [制作词典与字音资料包](LANGUAGE_PACKS.md)
+- [按教材格式 2 组织课程](TEXTBOOK_FORMAT.md)
 - [检查旧版兼容与安装验收](#兼容与验收)
 
 ## 通过 GitHub 发布
@@ -26,7 +29,7 @@
 | `name` | 1 至 40 个可打印字符，不得全为空白或含控制字符 | `翻面卡` |
 | `version` | 三段十进制数字 `x.y.z`，总长不超过 40 个字符，不用 `v` 前缀或预发行后缀 | `1.0.0` |
 
-保留 ID 包括内置的 `zhiyi`、`interp`、`games`、`market` 和精选的 `accent-lab`、`aurora-post`、`parcel-arc`、`bridge-watch`。勿用这些名称作为社区仓库后缀。内置功能的专用维护仓库不参与社区分发。
+保留 ID 包括 `photo`、`dictionary`、`alpha`、`interp`、`games`、`market`、历史入口 `zhiyi` 和精选的 `accent-lab`、`aurora-post`、`parcel-arc`、`bridge-watch`。勿用这些名称作为社区仓库后缀。内置功能的专用维护仓库不参与社区分发。
 
 每位用户的社区存档按 GitHub 仓库数字 ID 隔离。即使两个作者都取名 `flip-card`，也不能互读存档。删除仓库再建同名仓库会产生新 ID，无法继承原存档。
 
@@ -104,7 +107,7 @@ ZIP 根目录直接放 `manifest.json` 和 `icon.png`。清单是 UTF-8 JSON 对
 | 项目 | 要求 |
 | --- | --- |
 | 清单 | 至多 16 KiB。`format` 为数字 `2`，`icon` 为字符串 `"icon.png"`。`id`、`name`、`version` 按上表填写，三者均为字符串。 |
-| `permissions` | 字符串数组，仅可申请下文列出的三种授权，不重复。无需授权写 `[]`。 |
+| `permissions` | 字符串数组，仅可申请下文列出的五种授权，不重复。无需授权写 `[]`。 |
 | `scripts` | 至少一个非空 `.js` 文件，位于根目录或 `scripts/` 下。按数组顺序执行经典脚本，在最后一个脚本注册入口。 |
 | `styles` | 非空 `.css` 文件，位于根目录或 `styles/` 下。在脚本执行前按数组顺序载入。没有样式写 `[]`。所有 JS 和 CSS 合计至多 512 KiB。 |
 | `assets` | 仅限 `assets/` 下的 `.png .webp .jpg .jpeg .gif .mp3 .wav .ogg .woff2 .json .txt`。扩展名小写且内容格式匹配。无素材写 `[]`。 |
@@ -256,7 +259,11 @@ el.append(image)
 | --- | --- |
 | `lexicon:read` | `await sdk.data.lemmas({book:1, lesson:1, limit:20, offset:0})`。册号 1–5、课号 1–40、数量 1–200，均为整数，偏移固定为 0。成功返回 `{ok,total,items:[{word,cn}]}`。无内容时用包内练习卡。 |
 | `audio:play` | `await sdk.audio.play('луна́', 'irina')`。限 1–80 个字符，只允许俄文字母、重音符、空格和连字符。声音可选 `irina` 或 `denis`。不可用时返回 `false`，极简版只提供文字练习。 |
+| `ai:translate` | `await sdk.language.translate({source:"zh",target:"ru",text:"我在读书。"})`。中俄双向本机翻译，单次不超过 1,000 个 UTF-16 单元。[中俄对照示例](examples/rw-miniapp-sample-bilingual/miniapp.json) |
+| `ai:ocr` | `await sdk.language.ocr({mode:"print"})`。俄语识别支持 `auto`、`print`、`handwriting`。宿主选图、校对，确认分享后才返回文字。[照片校对示例](examples/rw-miniapp-sample-read-photo/miniapp.json) |
 | `kv:own` | 每位用户的每个小程序仅有一个独立键 `mailbag`。写入 JSON 对象，序列化后最多 8,192 个 UTF-8 字节。读取可给默认值，写入检查 `ok`。 |
+
+在 R1.9.9 中加入的 `sdk.dictionary.button('книгу', 'ru')` 生成可点的查词按钮，用户点击后由宿主展示释义。它无需申请词库读取权限，不会向脚本返回词条或用户档案。R1.9.9rc2 才提供 `sdk.language` 和两项 `ai:` 权限。旧版可能在安装时拒绝不认识的权限。请核对[版本兼容、模型准备与错误处理](LANGUAGE_SDK.md)。
 
 要在上面的翻面卡中记录打开次数，将清单的 `permissions` 改为 `["kv:own"]`，将 `mount(el, {sdk})` 改为 `async mount(el, {sdk, kv, permissions})`。在按钮渲染后加入下方代码，用户拒绝授权时仍可练习。
 

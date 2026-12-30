@@ -1,0 +1,12 @@
+{
+  "manifest": {
+    "id": "sample-read-photo",
+    "name": "照片校对",
+    "version": "1.0.0",
+    "permissions": [
+      "ai:ocr"
+    ]
+  },
+  "style": "body{margin:0;font:16px/1.6 system-ui;padding:14px;color:#23465e;background:#f2faff}textarea,select,button{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:12px 0;padding:10px;border:1px solid #b1d9eb;border-radius:12px;font:inherit}button{background:#0d689e;color:white}button:disabled{opacity:.65}p{white-space:pre-wrap;overflow-wrap:anywhere}details{padding:8px 0}html[data-color-scheme=\"dark\"] body{background:#132634;color:#effaff;color-scheme:dark}",
+  "script": "window.MiniAppHost.register('sample-read-photo', {mount(el,{sdk,permissions=[]}){\nconst action = document.createElement('button')\nconst output = document.createElement('p')\noutput.setAttribute('role','status')\nconst mode = document.createElement('select')\nmode.setAttribute('aria-label','俄语识别模式')\nmode.add(new Option('自动', 'auto'))\nmode.add(new Option('印刷体', 'print'))\nmode.add(new Option('手写体', 'handwriting'))\nel.append(mode)\naction.textContent = '在主应用中选图'\nconst invoke = () => sdk.language.ocr({mode:mode.value})\naction.addEventListener('click', async () => {\n  if (!permissions.includes('ai:ocr')) { output.textContent='请先在管理页开启对应权限，或使用下方自测。'; return }\n  if (!sdk.language?.ocr) { output.textContent='此版本不支持该功能，可使用下方自测。'; return }\n  action.disabled=true\n  output.textContent='请稍候…'\n  try {\n    const result=await invoke()\n    output.textContent=result?.ok ? result.text : result?.error || result?.code || '未取得结果，请稍后再试。'\n  } catch {\n    output.textContent='本机服务暂不可用，可使用下方自测。'\n  } finally {\n    action.disabled=false\n  }\n})\nconst card=document.createElement('details')\nconst title=document.createElement('summary')\ntitle.textContent='自测 · Я читаю книгу. 是什么意思？'\ncard.append(title,'我在读书。')\nel.append(action,output,card)\nif (sdk.dictionary?.button) el.append(sdk.dictionary.button('книгу','ru'))\n},unmount(el){el.replaceChildren()}})"
+}
